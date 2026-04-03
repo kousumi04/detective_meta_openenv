@@ -1,0 +1,36 @@
+name: detective_interrogation_openenv
+version: "1.0.0"
+description: >
+  A partially observable reinforcement-learning benchmark where an agent interrogates suspects,
+  gathers contradictions, applies social pressure, and accuses the culprit under step limits.
+entrypoint: app/server.py
+framework: fastapi
+deterministic: true
+partial_observability: true
+max_steps: 8
+reward_range: [0.0, 1.0]
+tasks:
+  - simple_theft
+  - murder_mystery
+  - corporate_espionage
+actions:
+  type: discrete_text
+  values:
+    - ask_direct
+    - pressure
+    - bluff_evidence
+    - compare_testimony
+    - switch_suspect
+    - accuse
+observation:
+  type: structured_json
+  visible_fields:
+    - current_suspect
+    - stress_level
+    - confidence_level
+    - contradictions_found
+    - known_evidence
+    - last_response
+    - time_remaining
+    - available_actions
+hidden_state_policy: culprit_identity_private

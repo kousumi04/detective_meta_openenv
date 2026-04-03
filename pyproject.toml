@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detective-interrogation-openenv"
+version = "1.0.0"
+description = "Detective interrogation benchmark packaged for OpenEnv validation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.12",
+    "uvicorn==0.30.6",
+    "pydantic==2.9.2",
+    "openai==2.7.2",
+    "openenv-core==0.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0",
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app", "app.*", "detective_env", "detective_env.*", "server", "server.*"]
